@@ -19,7 +19,7 @@ INK, SEC, GRID, AX = "#191919", "#555555", "#e7e7e7", "#c2c2c2"
 GON, JAS, AQ, YEL, GREY = "#257de0", "#f47230", "#00b894", "#f2a600", "#8a8a8a"
 SEQ = LinearSegmentedColormap.from_list("b", ["#ffffff", "#9dc8f7", "#257de0", "#0e3d7e"])
 DIV = LinearSegmentedColormap.from_list("d", ["#1b64be", "#efefef", "#c8501a"])
-plt.rcParams.update({"font.family": "Arial", "font.size": 8.5, "axes.titlesize": 9, "axes.titleweight": "bold", "axes.titlelocation": "left",
+plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8.5, "axes.titlesize": 9, "axes.titleweight": "bold", "axes.titlelocation": "left",
     "axes.edgecolor": AX, "axes.labelcolor": SEC, "xtick.color": SEC, "ytick.color": SEC, "text.color": INK, "axes.grid": True, "grid.color": GRID,
     "grid.linewidth": .6, "axes.axisbelow": True, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
     "legend.fontsize": 8, "savefig.dpi": 300, "savefig.facecolor": "white", "lines.linewidth": 1.8})

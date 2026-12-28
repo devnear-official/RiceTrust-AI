@@ -6,6 +6,8 @@ Predicts Jasmine vs Gonen from 10 grain measurements, explains why (SHAP), repor
 confidence, abstains ("Needs Inspection" / "Unknown") when unsure or out-of-distribution, and
 is stress-tested against measurement error.
 
+**Start here:** `notebooks/RiceTrust_Simple.ipynb` is the whole analysis in one short notebook (the report follows it). Notebooks 00-13 are the detailed version that saves the models used by the app.
+
 ## Setup
 ```bash
 pip install -r requirements.txt

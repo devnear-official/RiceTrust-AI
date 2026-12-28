@@ -8,17 +8,17 @@ from docx.enum.section import WD_SECTION
 ROOT = HERE.parents[1]
 d = Document(); sec = d.sections[0]; sec.page_width, sec.page_height = Cm(21), Cm(29.7)
 for m in ("left_margin", "right_margin", "top_margin", "bottom_margin"): setattr(sec, m, Inches(1))
-sec.header_distance = sec.footer_distance = Cm(1.2); k = Kit(d)
+sec.header_distance = sec.footer_distance = Cm(1.2); k = Kit(d, font="Times New Roman", size=12)
 TITLE = "RiceTrust AI: Rice Variety Identification from Grain Shape with Explanation, Honest Confidence and the Option to Say “Not Sure”"
 d.core_properties.title, d.core_properties.author, d.core_properties.subject = TITLE, "", "Project report"
 st = d.styles
 def sty(n, size, bold, before, after, color=GREEN, italic=False):
-    s = st[n]; s.font.name, s.font.size, s.font.bold, s.font.italic = "Georgia", Pt(size), bold, italic; s.font.color.rgb = color; rf = s.element.get_or_add_rPr().get_or_add_rFonts()
+    s = st[n]; s.font.name, s.font.size, s.font.bold, s.font.italic = "Times New Roman", Pt(size), bold, italic; s.font.color.rgb = color; rf = s.element.get_or_add_rPr().get_or_add_rFonts()
     for a in list(rf.attrib): del rf.attrib[a]
-    for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"): rf.set(qn(a), "Georgia")
+    for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"): rf.set(qn(a), "Times New Roman")
     s.paragraph_format.space_before, s.paragraph_format.space_after = Pt(before), Pt(after)
     if n.startswith("Heading"): s.paragraph_format.keep_with_next = True
-sty("Normal", 10, False, 0, 6, INK); sty("Heading 1", 15, True, 16, 6); sty("Heading 2", 11.5, True, 10, 4); sty("Heading 3", 10, True, 6, 3, INK); sty("Caption", 9, False, 2, 8, INK); sty("List Bullet", 10, False, 0, 3, INK); sty("List Number", 10, False, 0, 3, INK)
+sty("Normal", 12, False, 0, 6, INK); sty("Heading 1", 16, True, 16, 6); sty("Heading 2", 13.5, True, 10, 4); sty("Heading 3", 12, True, 6, 3, INK); sty("Caption", 10.5, False, 2, 8, INK); sty("List Bullet", 12, False, 0, 3, INK); sty("List Number", 12, False, 0, 3, INK)
 st["Heading 1"].element.get_or_add_pPr().append(parse_xml(f'<w:pBdr {nsdecls("w")}><w:bottom w:val="single" w:sz="8" w:space="2" w:color="4F6228"/></w:pBdr>'))
 C_ = AL.CENTER
 
@@ -27,7 +27,7 @@ k.fmt(d.add_paragraph(), after=40); k.p("PROJECT REPORT", align=C_, size=11, col
 q = k.p("RiceTrust AI", align=C_, size=32, color=GREEN, bold=True, after=8); k.fmt(q, after=8, line=1.0)
 q = k.p("Rice Variety Identification from Grain Shape with Explanation, Honest Confidence and the Option to Say “Not Sure”", align=C_, size=15, after=18); k.fmt(q, after=18, line=1.2)
 q = d.add_paragraph(); q.add_run().add_picture(str(FIGS / "fig_samples.png"), width=Inches(5.6)); k.fmt(q, before=6, after=4, line=1.0, align=C_); q._p.xpath(".//wp:docPr")[0].set("descr", "Sample grain images of five rice varieties, with the detected outline below each one")
-k.p("One grain of each variety from the image dataset, with the outline found by our code", align=C_, size=8.5, color=SEC, after=26)
+k.p("One grain of each variety from the image dataset, with the outline found by our code", align=C_, size=10, color=SEC, after=26)
 k.p("**Submitted by**", align=C_, after=4)
 for i in range(1, 6): k.p(f"{{{{Member {i} name}}}}  |  {{{{Student ID}}}}", align=C_, after=2)
 k.p("", after=10)
@@ -48,7 +48,7 @@ k.table("The project in numbers", ["What we measured", "Result"], [
     ["Biggest weakness 2: accuracy when the camera scale is 10% larger", "84.8% on test, 84.9% on validation"]], [3.4, 2.6])
 
 for lv, bf, b_ in ((1, 4, True), (2, 0, False)):
-    t_ = st.add_style(f"toc {lv}", 1, True) if f"toc {lv}" not in [x.name for x in st] else st[f"toc {lv}"]; t_.font.name, t_.font.size, t_.font.bold = "Georgia", Pt(8.8), b_; t_.paragraph_format.space_before, t_.paragraph_format.space_after, t_.paragraph_format.line_spacing = Pt(bf), Pt(1), 1.0; t_.paragraph_format.left_indent = Cm(.5 * (lv - 1)); t_.paragraph_format.tab_stops.add_tab_stop(Inches(6.27), 2, 1)
+    t_ = st.add_style(f"toc {lv}", 1, True) if f"toc {lv}" not in [x.name for x in st] else st[f"toc {lv}"]; t_.font.name, t_.font.size, t_.font.bold = "Times New Roman", Pt(11), b_; t_.paragraph_format.space_before, t_.paragraph_format.space_after, t_.paragraph_format.line_spacing = Pt(bf), Pt(1), 1.0; t_.paragraph_format.left_indent = Cm(.5 * (lv - 1)); t_.paragraph_format.tab_stops.add_tab_stop(Inches(6.27), 2, 1)
 h = k.h("Contents"); q = d.add_paragraph(); field(q, 'TOC \\o "1-2" \\h \\z \\u'); h.style = st["Heading 1"]
 
 # ------------------------------------------------ 1
@@ -108,7 +108,7 @@ k.p("**What we do not claim.** The data have no labels for mixing, freshness or 
 # ------------------------------------------------ 5
 k.h("5. Methodology")
 k.h("5.1 Overview", 2)
-k.p("Figure 1 shows the whole system. A grain first passes a simple input check. XGBoost gives a raw probability, calibration corrects it, and conformal prediction turns it into a set of possible varieties. In parallel, an Isolation Forest checks whether the grain looks familiar. A short rule joins these results into the final answer, and SHAP explains it.")
+k.p("Figure 1 shows the whole system. In the app, a grain first passes a simple input check. XGBoost gives a raw probability, calibration corrects it, and conformal prediction turns it into a set of possible varieties. In parallel, an Isolation Forest checks whether the grain looks familiar. A short rule joins these results into the final answer, and SHAP explains it.")
 k.fig("fig_pipeline", "How RiceTrust AI reaches an answer. The name in brackets is the part of the data used to set that step.")
 k.h("5.2 Datasets", 2)
 k.p("**D1, the main dataset** [[d1]], is a table of 18,185 grains. Each row has ten shape measurements and a class, 0 or 1. The file does not say which number is which variety. The dataset lists 9,985 Jasmine and 8,200 Gonen grains, and these are exactly the counts of class 1 and class 0, so we took 1 as Jasmine and 0 as Gonen. The shapes agree with this. Class 1 grains are slender (average length-to-width ratio 2.93) like the Jasmine grains in the second dataset (median 3.09), while class 0 grains are rounder (2.20). How the grains were photographed and measured is not described.")
@@ -154,7 +154,7 @@ k.p("We changed the measurements in two ways. First, we added random noise of 1%
 k.h("5.12 The five-variety photo model", 2)
 k.p("The main system knows only two varieties. To make a tool that takes a photo and gives a name, we trained a second model on the 7,500 D2 grains (4,500 for training, 1,500 for validation, 1,500 for testing). It is a random forest with 300 trees. It answers “Not sure” when its confidence is below 0.80 and “Unknown” when its own Isolation Forest flags the grain. Both limits came from the validation part. In a photo with many grains, the code finds each grain, skips shapes that look like two touching grains, and names every remaining grain. The photo gets a name only if at least 60% of its grains were answered and at least 80% of those agree.")
 k.h("5.13 Tools", 2)
-k.p("The work was done in Python 3.12 with scikit-learn 1.9.1, XGBoost 3.4.1, SHAP 0.54.1, OpenCV 5.0, pandas 3.1.0 and NumPy 2.5.4, on a normal Windows 11 laptop without a graphics card. The app uses Streamlit 1.66.1. Training the final XGBoost model takes under one second.")
+k.p("The work was done in Python 3.12 with scikit-learn 1.9.1, XGBoost 3.4.1, SHAP 0.54.1, OpenCV 5.0, pandas 3.1.0 and NumPy 2.5.4, on a normal Windows 11 laptop without a graphics card. All experiments are in one notebook, `RiceTrust_Simple.ipynb`, which is listed in Appendix A. The app uses Streamlit 1.66.1. Training the final XGBoost model takes under one second.")
 
 # ------------------------------------------------ 6
 k.h("6. Data Analysis Report (EDA)")
@@ -230,7 +230,7 @@ k.fig("fig_shap_local", "Why the model decided as it did for two validation grai
 k.p("Figure 12a shows a Jasmine grain that was called Gonen. Its width of 59.5 pixels lies between the two varieties, and most other features pointed to Gonen. This is a hard grain, not a fault in the code. In Figure 12b the pushes almost cancel out, and the probability is 0.522. The system sends such a grain for inspection. Area and ConvexArea pull in opposite directions here although they are nearly the same measurement. With such closely tied features, single SHAP values should be read with care.")
 k.h("7.7 Noise and camera distance (RQ6)", 2)
 k.table("Stress tests of the final XGBoost model", ["Change", "Val-B accuracy", "Val-B answers changed", "Test accuracy", "Test answers changed"], [["None", "98.46%", "0%", "98.98%", "0%"], ["Noise 1%", "98.68%", "0.66%", "99.01%", "0.25%"], ["Noise 2%", "98.90%", "0.66%", "98.82%", "0.49%"], ["Noise 5%", "97.97%", "1.81%", "97.66%", "1.87%"], ["Noise 10%", "93.62%", "6.60%", "93.37%", "6.38%"],
-    ["Scale 0.90", "93.02%", "7.09%", "94.45%", "5.42%"], ["Scale 0.95", "97.36%", "2.20%", "not run", "not run"], ["Scale 1.05", "95.82%", "3.74%", "not run", "not run"], ["Scale 1.10", "**84.94%**", "14.84%", "**84.77%**", "15.15%"]], [1, 1.2, 1.5, 1.2, 1.5])
+    ["Scale 0.90", "93.02%", "7.09%", "94.45%", "5.42%"], ["Scale 0.95", "97.36%", "2.20%", "97.91%", "1.68%"], ["Scale 1.05", "95.82%", "3.74%", "96.26%", "3.33%"], ["Scale 1.10", "**84.94%**", "14.84%", "**84.77%**", "15.15%"]], [1, 1.2, 1.5, 1.2, 1.5])
 k.fig("fig_robust", "Accuracy on Val-B under (a) random noise and (b) a change of camera scale.")
 k.p("Table 17 and Figure 13 show the results. Small random noise does no harm. Up to 2% the accuracy stays about the same; the tiny rises in the table are chance. Camera distance is a different matter. If the grains look only 10% larger, accuracy drops to about 85%. The model has learned the width in pixels, and a Jasmine grain seen from closer looks as wide as a Gonen grain.")
 k.p("The safety steps do not catch this. At scale 1.10 only 0.19% of the test grains were called Unknown, even fewer than before the change. So the camera distance must be fixed, or a coin or ruler must be placed in the photo to correct the scale.")
@@ -244,7 +244,7 @@ k.table("Five-variety model on 1,500 test grains", ["Version", "Accuracy, all gr
 k.fig("fig_five", "Five-variety model. (a) Confusion matrix on the test grains. (b) How often the system refused to name a variety that was left out of training.")
 k.p("Table 18 gives the test result. Most mistakes (Figure 15a) are between Arborio and Karacadag (19 grains), which are both short and round, and between Basmati and Jasmine (11 grains), which are both long and thin. The result is close to the 97.99% [[cinar22]] and 97.80% [[suma25]] reported by others with shape features on the same collection. The numbers cannot be compared exactly, since we used 7,500 of the 75,000 photos and a different split.")
 k.p("We also left out one variety at a time and trained on the other four (Figure 15b). The system refused to name 99.3% of the Ipsala grains and 82.0% of the Basmati grains, but only 24.3% of Karacadag. It gave a wrong name to every Arborio grain. This supports the finding of Section 7.5: whether an unknown rice is noticed depends on how much it looks like a known one.")
-k.fig("fig_photo", "The photo tool from Notebook 13. (a) A photo made from six Basmati test grains. (b) A photo with touching grains; the merged pair on the left has no outline because the code skipped it.", 5.4)
+k.fig("fig_photo", "The photo tool. (a) A photo made from six Basmati test grains. (b) A photo with touching grains; the merged pair on the left has no outline because the code skipped it.", 5.4)
 k.p("Finally we made one test photo per variety from six held-out grains each. All five photos got the right name, with an average confidence between 0.92 and 1.00. In a separate photo with touching grains, one merged pair was found and skipped (Figure 16). These photos were built from dataset images with a black background. We have not yet tested photos taken with a phone, so we make no claim about them.")
 k.h("7.10 The app", 2)
 k.p("We put the system into a small web app with six pages: Home, Predict, Batch CSV, Results, Robustness Lab and Photo Analyzer. A user can type in measurements, upload a CSV file or upload a photo (Figure 17). All 20 automatic tests of the code and the app pass.")
@@ -262,7 +262,7 @@ k.p("If we had stopped at the accuracy table, we would have called the system re
 k.p("**Future work.** The next steps are clear from the results: collect photos of Bangladeshi varieties with a phone, place a coin or ruler in each photo to correct the scale, combine the ten-feature check and the shape check, set the “Unknown” limit with a few labelled grains of other varieties, and add colour and texture, which may help where shape is not enough.")
 
 k.h("Declarations", 1)
-k.p("**Data availability.** Both datasets are public on Kaggle [[d1,d2]]. The complete code is in Appendix A. {{Add the GitHub link here after uploading the project.}}")
+k.p("**Data availability.** Both datasets are public on Kaggle [[d1,d2]]. The code of all experiments is in Appendix A. The code of the web app and its tests is in the project folder. {{Add the GitHub link here after uploading the project.}}")
 k.p("**Funding.** {{Confirm: This work received no funding.}}"); k.p("**Conflict of interest.** {{Confirm: The authors declare no conflict of interest.}}")
 k.p("**Ethics.** The study used public images and measurements of rice grains. No people or animals were involved.")
 k.p("**Author contributions.** {{Write who did what: data, models, app, writing, checking.}}")
@@ -273,51 +273,31 @@ k.h("9. References"); k.refs()
 s2 = d.add_section(WD_SECTION.NEW_PAGE)
 for m in ("left_margin", "right_margin"): setattr(s2, m, Inches(.6))
 for m in ("top_margin", "bottom_margin"): setattr(s2, m, Inches(.75))
-k.h("Appendix A. Complete Code with Output")
-k.p("This appendix holds the project code. The only part left out is the long styling text (CSS and SVG icons) of `app/ui.py`, which changes colours and layout only; each cut is marked in the listing. **Green bars** mark code and **yellow bars** mark the output that the code printed. The notebooks come first, in the order they are run, followed by the shared modules, the app and the tests. Plots made by a notebook are shown small at the end of that notebook; the main figures of this report were redrawn from the same saved results.", size=9.5)
-SETUP = None
-def nbk(path):
-    nb = json.load(open(path, encoding="utf8")); n = path.stem.split("_", 1); first = "".join(nb["cells"][0]["source"]).splitlines()[0].lstrip("# "); k.h(f"A.{int(n[0]) + 1} Notebook {first}", 2)
-    imgs, codes = [], []
-    def flush():
-        if codes: k.code("\n".join(codes)); codes.clear()
-    if n[0] == "00": pass
-    global SETUP
-    for c in nb["cells"]:
-        if c["cell_type"] != "code": continue
+k.h("Appendix A. Code with Output")
+k.p("This appendix lists the notebook `notebooks/RiceTrust_Simple.ipynb`, which holds all experiments of this report in the order they are run. **Green bars** mark code and **yellow bars** mark the output that the code printed. Plots appear below the code that made them.")
+def appendix(path):
+    plot = 0
+    for c in json.load(open(path, encoding="utf8"))["cells"]:
         src = "".join(c["source"]).rstrip()
-        if "ROOT = Path.cwd()" in src:
-            if SETUP and n[0] != "00": codes.append("# (same path setup cell as in Notebook 00)"); src = ("import warnings; warnings.filterwarnings(\"ignore\")" if "warnings" in src else "")
-            SETUP = True
-        if src: codes.append(re.sub(r"\n\s*\n", "\n", src))
-        outs = []
+        if c["cell_type"] == "markdown":
+            for block in src.split("\n\n"):
+                for line in block.split("\n"):
+                    if line.startswith("## "): k.h(line[3:], 3)
+                    elif line.startswith("#") or line.startswith("|"): continue
+                    else: k.p(line[2:] if line.startswith("* ") else line, size=11, after=3, align=AL.LEFT).paragraph_format.keep_with_next = True
+            continue
+        k.code(re.sub(r"\n\s*\n", "\n", src))
+        outs, imgs = [], []
         for o in c["outputs"]:
+            if o.get("name") == "stderr": continue
             if "image/png" in o.get("data", {}): imgs.append(o["data"]["image/png"]); continue
             t = "".join(o.get("text", []) or o.get("data", {}).get("text/plain", [])).strip("\n")
-            if t and not re.fullmatch(r"\s*\d+\s*", t): outs.append(re.sub(r"\n\s*\n", "\n", t))
-        if outs: flush(); k.code("\n".join(outs), out=True, size=6.2)
-    flush()
-    if n[0] == "00": k.p("Notebook 00 only downloads the data and needs a Kaggle login. It was not run again in the saved copy, so it has no printed output.", size=8.5, color=SEC)
-    if imgs:
-        q = d.add_paragraph()
-        for i, b in enumerate(imgs):
-            raw = base64.b64decode(b); from PIL import Image; w, h = Image.open(io.BytesIO(raw)).size; ht = 1.0 if w / h < 2.3 else .8
-            q.add_run().add_picture(io.BytesIO(raw), height=Inches(ht)); q.add_run("  "); q._p.xpath(".//wp:docPr")[-1].set("descr", f"Plot {i+1} printed by notebook {n[0]}")
-        k.fmt(q, before=2, after=2, line=1.0, align=AL.LEFT); k.p(f"Plots from Notebook {n[0]}", size=8.5, color=SEC, after=6, align=AL.LEFT)
-for f in sorted((ROOT / "notebooks").glob("*.ipynb")): nbk(f)
-def cut_css(t):
-    def f(m):
-        n = m.group(0).count("\n"); return m.group(0) if n < 12 else m.group(1) + "\n... [" + str(n) + " lines of CSS / SVG styling text left out here; see app/ui.py] ...\n" + chr(34) * 3
-    t = re.sub(r'([rf]*""")(?:.*?)"""', f, t, flags=re.S)
-    return "\n".join(l if len(l) < 330 else l[:150] + " ... [long SVG / CSS line cut]" for l in t.splitlines())
-def files(num, title, fs):
-    k.h(f"A.{num} {title}", 2)
-    for f in fs:
-        t = f.read_text(encoding="utf8").strip()
-        if t: q = k.p(f"**{f.relative_to(ROOT).as_posix()}**", size=9, after=2, align=AL.LEFT); q.paragraph_format.keep_with_next = True; k.code(re.sub(r"\n\s*\n", "\n", cut_css(t) if f.name == "ui.py" else t))
-src = [ROOT / "src" / f"{n}.py" for n in "config data models evaluation reliability ood explain robustness image_features pipeline".split()]; files(15, "Shared modules (src)", src)
-files(16, "Web app (app)", [ROOT / "app" / "app.py", ROOT / "app" / "utils.py", ROOT / "app" / "views" / "home.py"] + sorted((ROOT / "app" / "views").glob("[0-9]*.py")) + [ROOT / "app" / "ui.py"])
-files(17, "Automatic tests (tests)", sorted((ROOT / "tests").glob("*.py"))); k.p("Result of `python -m pytest tests -q` on 28 December 2026:", size=9, after=2); k.code("....................                                                     [100%]\n20 passed in 37.93s", out=True)
+            if t: outs.append(re.sub(r"\n\s*\n", "\n", t))
+        if outs: k.code("\n".join(outs), out=True, size=6.2)
+        for i in imgs:
+            plot += 1; q = d.add_paragraph(); q.add_run().add_picture(io.BytesIO(base64.b64decode(i)), height=Inches(1.5))
+            q._p.xpath(".//wp:docPr")[0].set("descr", f"Plot {plot} printed by the notebook"); k.fmt(q, before=2, after=4, line=1.0, align=AL.LEFT)
+appendix(ROOT / "notebooks" / "RiceTrust_Simple.ipynb")
 
 # header / footer
 sec, s2 = d.sections[0], d.sections[1]; sec.different_first_page_header_footer = True
