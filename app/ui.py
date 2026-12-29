@@ -51,7 +51,16 @@ CSS = """
   radial-gradient(900px 500px at 88% -8%, rgba(52,211,153,.14), transparent 60%),
   radial-gradient(700px 420px at -5% 35%, rgba(163,230,53,.07), transparent 60%), var(--bg); }
 .block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1240px; animation: fadeUp .5s ease both; }
-#MainMenu, footer, header[data-testid="stHeader"] { visibility:hidden; height:0; }
+#MainMenu, footer { visibility:hidden; height:0; }
+header[data-testid="stHeader"] { background: transparent; pointer-events: none; }
+header[data-testid="stHeader"] button, header[data-testid="stHeader"] a { pointer-events: auto; }
+[data-testid="stExpandSidebarButton"] {
+  background: var(--surf); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.22);
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+[data-testid="stExpandSidebarButton"]:hover { border-color: var(--g); color: var(--g); }
+[data-testid="stSidebarCollapseButton"] { opacity: 1 !important; visibility: visible !important; }
 @keyframes fadeUp { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:none;} }
 @keyframes scan { 0% {transform:translateY(0);} 50% {transform:translateY(190px);} 100% {transform:translateY(0);} }
 @keyframes pulse { 0%,100% {opacity:.35;} 50% {opacity:1;} }
@@ -177,6 +186,7 @@ LIGHT_CSS = """
 <style>
 :root { --g:#047857; --lime:#4d7c0f; --ink:#14231a; --muted:#56695d; --line:#dbd8cb; --surf:#f8f6ef; --bg:#eeece4; }
 [data-testid="stSidebar"] { background: linear-gradient(180deg,#f8f6ef 0%,#e9e7de 100%); }
+[data-testid="stExpandSidebarButton"] { box-shadow: 0 4px 14px rgba(20,60,40,.10); }
 .brand b, .card h4, .step b, .outcome h4, .stat .v, .hero h1, .pagehead .ttl, .verdict .big { color:#0f1f16; }
 .pagehead h1 { color:#0f1f16 !important; }
 .hero { border-color:rgba(4,120,87,.22); background: radial-gradient(520px 300px at 82% 40%, rgba(52,211,153,.22), transparent 65%), linear-gradient(135deg,#f8f6ef 0%,#ecefe4 100%);
